@@ -1,0 +1,367 @@
+:root {
+  --bg-top: #fde7c8;
+  --bg-mid: #f7c690;
+  --bg-bottom: #d88a52;
+  --panel: rgba(255, 247, 232, 0.94);
+  --ink: #3d2516;
+  --accent: #d95d39;
+  --accent-deep: #ad3e1f;
+  --mint: #73b59a;
+  --gold: #e2aa3f;
+  --line: rgba(61, 37, 22, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.5), transparent 28%),
+    radial-gradient(circle at 82% 13%, rgba(255, 255, 255, 0.35), transparent 26%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-mid) 45%, var(--bg-bottom));
+}
+
+.game-shell {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.start-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(32, 19, 12, 0.62);
+  border-radius: 20px;
+}
+
+.game-over-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(24, 14, 9, 0.72);
+  border-radius: 20px;
+}
+
+.start-screen.hidden {
+  display: none;
+}
+
+.game-over-screen.hidden {
+  display: none;
+}
+
+.start-card {
+  width: min(720px, 100%);
+  background: linear-gradient(180deg, rgba(255, 248, 234, 0.98), rgba(247, 222, 186, 0.98));
+  border: 2px solid rgba(61, 37, 22, 0.2);
+  border-radius: 20px;
+  padding: 20px 22px;
+  box-shadow: 0 16px 30px rgba(31, 16, 8, 0.3);
+}
+
+.game-over-card {
+  width: min(640px, 100%);
+  background: linear-gradient(180deg, rgba(255, 245, 227, 0.98), rgba(237, 199, 151, 0.98));
+  border: 2px solid rgba(61, 37, 22, 0.25);
+  border-radius: 20px;
+  padding: 20px 22px;
+  box-shadow: 0 18px 32px rgba(21, 11, 7, 0.36);
+}
+
+.start-kicker {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.game-over-kicker {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+}
+
+.start-title {
+  margin: 4px 0 8px;
+  font-family: "Yusei Magic", sans-serif;
+  font-size: 2rem;
+}
+
+.game-over-title {
+  margin: 4px 0 12px;
+  font-family: "Yusei Magic", sans-serif;
+  font-size: 2rem;
+}
+
+.game-over-row {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.start-lead {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.start-rules {
+  margin: 0 0 14px;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 6px;
+}
+
+.start-btn {
+  font-family: "Yusei Magic", sans-serif;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  color: #fff7ef;
+  background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+  box-shadow: 0 7px 0 #7f2d17, 0 12px 16px rgba(127, 45, 23, 0.28);
+  cursor: pointer;
+}
+
+.start-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #7f2d17, 0 7px 10px rgba(127, 45, 23, 0.2);
+}
+
+.hud-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 12px;
+}
+
+.order-panel,
+.score-panel,
+.controls,
+.stage-wrap {
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: 0 12px 26px rgba(89, 39, 15, 0.15);
+}
+
+.order-panel {
+  padding: 12px 14px;
+}
+
+.label {
+  margin: 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+}
+
+.title {
+  margin: 2px 0 8px;
+  font-size: 1.4rem;
+  font-family: "Yusei Magic", sans-serif;
+}
+
+.order-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 0.98rem;
+}
+
+.key {
+  opacity: 0.72;
+  margin-right: 6px;
+}
+
+.value {
+  font-weight: 900;
+}
+
+.gauge-wrap {
+  margin-top: 8px;
+}
+
+.gauge-track {
+  position: relative;
+  width: 100%;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f2dfbf, #edbe80);
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.target-marker {
+  position: absolute;
+  top: -2px;
+  width: 6px;
+  height: 22px;
+  background: #2b9a77;
+  border-radius: 4px;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.charge-meter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(217, 93, 57, 0.45), rgba(217, 93, 57, 0.86));
+}
+
+.gauge-legend {
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.status-text {
+  margin: 8px 0 0;
+  font-size: 0.93rem;
+  min-height: 1.2em;
+}
+
+.score-panel {
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.score-card {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(61, 37, 22, 0.1);
+}
+
+.score-label {
+  font-size: 0.88rem;
+  opacity: 0.78;
+}
+
+.score-card strong {
+  font-size: 1.35rem;
+}
+
+.stage-wrap {
+  padding: 8px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fdf8ea 0%, #f2dcc0 48%, #c98e5e 100%);
+  display: block;
+}
+
+.controls {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.stretch-btn {
+  font-family: "Yusei Magic", sans-serif;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 34px;
+  font-size: 1.18rem;
+  letter-spacing: 0.08em;
+  color: #fff7ef;
+  background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+  box-shadow: 0 8px 0 #7f2d17, 0 14px 18px rgba(127, 45, 23, 0.33);
+  transform: translateY(0);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.2s ease;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.stretch-btn:active,
+.stretch-btn.holding {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 #7f2d17, 0 6px 10px rgba(127, 45, 23, 0.25);
+  filter: saturate(1.1);
+}
+
+.stretch-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: 0 4px 0 #7f2d17, 0 8px 12px rgba(127, 45, 23, 0.2);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.88rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 900px) {
+  .hud-row {
+    grid-template-columns: 1fr;
+  }
+
+  .score-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .game-shell {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .order-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .score-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .stretch-btn {
+    width: 100%;
+  }
+
+  .start-title {
+    font-size: 1.5rem;
+  }
+}

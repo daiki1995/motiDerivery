@@ -1,0 +1,124 @@
+﻿ゲーム仕様書：『お口にモッチーデリバリー』
+1. 概要
+* タイトル: お口にモッチーデリバリー
+* ジャンル: 物理アクション / カジュアルタイミングゲーム
+* 目的: 歩き疲れて来店したお客さんがスマホでモバイルオーダーしたお餅を、ボタン長押しによる調整で、遠く離れた客席の口元まで正確に届けて回復させる。
+* 動作環境: PC / スマホ ブラウザ（HTML5 Canvas + JavaScript）
+2. 画面レイアウト構成
+* 背景: レトロモダンでおしゃれな「お餅カフェ＆茶屋」の店内。
+* 客席エリア（画面右側）: 疲労困憊でぐったり座り、スマホのモバイルオーダー画面を眺めながら口を開けて待つお客さんたち。
+* キッチンエリア（画面左下）: 店主が待ち構えるカウンター。ここからお餅が射出される。
+* UI配置:
+   * オーダー表（画面中央上部）: お客さんの注文内容（例：「きなこ餅」「距離：やや遠め」）と目標の長さゲージを表示。
+   * 「のばす」ボタン（画面下部中央）: 長押しすることでチャージが始まるメイン操作ボタン。
+   * スコア＆チップ（画面右上）: 回復させた満足度（スコア）とコンボ数。
+3. ゲームサイクル（ゲームループ）
+1. 来店 ＆ モバイルオーダー:
+   * 新しいお客さんが席につき、スマホで注文を送信。画面上に「目標距離」と「お餅のタイプ」が指示される。
+2. 長押しチャージ:
+   * 画面下の「のばす」ボタンを長押ししている間、お餅が左から右へ向かってビヨーンと伸びていく。
+3. リリース（発射）:
+   * 丁度良いタイミングでボタンから指を離すと、お餅がその長さで固定され、お客様の口元へ向かって飛んでいく。
+4. 判定 ＆ 演出:
+   * Perfect: 口の中心にピタッと着地！お客様のHP（疲労度）が全快し、満面の笑みでチップをくれる。
+   * Good: 惜しくも口の端にヒット。そこそこ回復。
+   * Miss（短すぎ）: 届かずに手前にポチャンと落ちる。
+   * Miss（長すぎ・顔面衝突）: 行き過ぎて顔面や目にべっとり張り付く（お客様激怒）。
+   * Overlimit（プチンッ）: 長押ししすぎると、お餅が限界を超えて「プチンッ！」と切れ、カウンターにへばりついて失敗。
+4. 技術スタック（構成案）
+* 言語: JavaScript (ES6+)
+* レンダリング: HTML5 Canvas API
+* 物理・アニメーション: 自作の簡易スプライト・線描画、または Matter.js（お餅の弾性表現用）
+5. サンプルコード（プロトコル：ボタン長押しでお餅を伸ばすJS実装イメージ）
+ブラウザ上で動かす際の、ボタン長押しによる伸縮の基本ロジックです。
+
+
+
+
+
+
+JavaScript
+// キャンバスと状態の準備
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let isHolding = false;
+let mochiLength = 0;
+const maxMochiLength = 600;
+const stretchSpeed = 400; // 1秒あたりの伸びるピクセル数
+let lastTime = 0;
+
+// 目標距離（例：ランダムまたはステージごとに設定）
+let targetDistance = 350; 
+let tolerance = 30; // 許容誤差
+
+// ボタンイベントのリスナー登録
+const stretchBtn = document.getElementById('stretchBtn');
+
+stretchBtn.addEventListener('mousedown', () => startHold());
+stretchBtn.addEventListener('touchstart', (e) => { e.preventDefault(); startHold(); });
+
+window.addEventListener('mouseup', () => releaseHold());
+window.addEventListener('touchend', () => releaseHold());
+
+function startHold() {
+   if (gameState === 'WAITING') {
+       isHolding = true;
+       mochiLength = 0;
+   }
+}
+
+function releaseHold() {
+   if (isHolding) {
+       isHolding = false;
+       judgeMochi();
+   }
+}
+
+// メインループ
+function update(timestamp) {
+   if (!lastTime) lastTime = timestamp;
+   const deltaTime = (timestamp - lastTime) / 1000;
+   lastTime = timestamp;
+
+   if (isHolding) {
+       mochiLength += stretchSpeed * deltaTime;
+       if (mochiLength >= maxMochiLength) {
+           mochiLength = maxMochiLength;
+           isHolding = false;
+           // 限界オーバー（プチン！）
+           triggerSnapFailure();
+       }
+   }
+
+   render();
+   requestAnimationFrame(update);
+}
+
+function render() {
+   ctx.clearRect(0, 0, canvas.width, canvas.height);
+   
+   // お餅の描画（キッチンから右へ伸びる）
+   ctx.fillStyle = '#fffae6';
+   ctx.fillRect(100, 300, mochiLength, 40);
+   // お餅の先端（丸みを持たせるなど）
+   ctx.beginPath();
+   ctx.arc(100 + mochiLength, 320, 20, 0, Math.PI * 2);
+   ctx.fill();
+}
+
+function judgeMochi() {
+   let diff = Math.abs(mochiLength - targetDistance);
+   if (diff <= tolerance) {
+       console.log("Perfect! 美味しく食べてくれました！");
+   } else if (mochiLength < targetDistance) {
+       console.log("Miss: 届きませんでした！");
+   } else {
+       console.log("Miss: 長すぎて顔面に命中！");
+   }
+   gameState = 'WAITING';
+}
+
+requestAnimationFrame(update);
+
+この仕様書をベースに、さらに細かいお客様のバリエーション（例：「せっかちで口をすぐ閉じるサラリーマン」「寝落ち寸前の学生」など）や、具体的なデザイン（HTML/CSS）の構成に進んでいきますか？

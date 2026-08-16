@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>お口にモッチーデリバリー</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section id="startScreen" class="start-screen" aria-label="スタート画面">
+        <div class="start-card">
+          <p class="start-kicker">開店準備中</p>
+          <h2 class="start-title">お口にモッチーデリバリー</h2>
+          <p class="start-lead">疲れたお客さんの口元へ、のばしたお餅をぴったり届けるタイミングゲームです。</p>
+          <ul class="start-rules">
+            <li>のばすボタンを長押ししてチャージ</li>
+            <li>狙った長さで離して発射</li>
+            <li>1分間で10:00から19:00まで営業し、最終スコアを競います</li>
+          </ul>
+          <button id="startGameBtn" class="start-btn" type="button">開店する</button>
+        </div>
+      </section>
+
+      <section id="gameOverScreen" class="game-over-screen hidden" aria-label="ゲームオーバー画面">
+        <div class="game-over-card">
+          <p class="game-over-kicker">本日の営業終了</p>
+          <h2 class="game-over-title">ゲームオーバー</h2>
+          <p class="game-over-row">閉店時刻: <strong id="gameOverClock">19:00</strong></p>
+          <p class="game-over-row">最終スコア: <strong id="gameOverScore">0</strong></p>
+          <p class="game-over-row">本日の評価: <strong id="gameOverRank">見習い店主</strong></p>
+          <button id="restartGameBtn" class="start-btn" type="button">もう一日営業する</button>
+        </div>
+      </section>
+
+      <header class="hud-row">
+        <section class="order-panel">
+          <p class="label">モバイルオーダー</p>
+          <h1 class="title">お口にモッチーデリバリー</h1>
+          <div class="order-grid">
+            <div>
+              <span class="key">注文:</span>
+              <span id="orderType" class="value">きなこ餅</span>
+            </div>
+            <div>
+              <span class="key">距離:</span>
+              <span id="orderDistanceText" class="value">やや遠め</span>
+            </div>
+          </div>
+          <div class="gauge-wrap" aria-label="目標距離ゲージ">
+            <div class="gauge-track">
+              <div id="targetMarker" class="target-marker"></div>
+              <div id="chargeMeter" class="charge-meter"></div>
+            </div>
+            <div class="gauge-legend">
+              <span>短い</span>
+              <span>長い</span>
+            </div>
+          </div>
+          <p id="statusText" class="status-text">指を置いて、お餅をのばしてください</p>
+        </section>
+
+        <section class="score-panel">
+          <div class="score-card">
+            <span class="score-label">現在時刻</span>
+            <strong id="clockValue">10:00</strong>
+          </div>
+          <div class="score-card">
+            <span class="score-label">満足度</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="score-card">
+            <span class="score-label">コンボ</span>
+            <strong id="comboValue">0</strong>
+          </div>
+          <div class="score-card">
+            <span class="score-label">チップ</span>
+            <strong id="tipValue">0</strong>
+          </div>
+        </section>
+      </header>
+
+      <footer class="controls">
+        <button id="stretchBtn" class="stretch-btn" type="button">のばす</button>
+        <p class="hint">長押しして離すだけ。狙いは口の中心。</p>
+      </footer>
+
+      <section class="stage-wrap">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="ゲーム画面"></canvas>
+      </section>
+    </main>
+
+    <audio id="bgmAudio" src="BGM.mp3" preload="auto" loop></audio>
+    <script src="game.js"></script>
+  </body>
+</html>
